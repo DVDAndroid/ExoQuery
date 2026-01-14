@@ -35,7 +35,7 @@ kotlin {
     }
 
     val commonTest by getting {
-      kotlin.srcDir("${layout.buildDirectory}/generated/ksp/metadata/commonMain/kotlin")
+      kotlin.srcDir(layout.buildDirectory.dir("generated/ksp/metadata/commonMain/kotlin"))
       dependencies {
         // TODO probably the gradle plugin should add these? They don't seem to be just inherited from the exoquery-engine project
         api(libs.kotlinx.serialization.core)

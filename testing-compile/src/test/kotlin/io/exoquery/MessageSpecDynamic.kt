@@ -37,7 +37,7 @@ open class MessageSpecDynamic(
 
   fun sourceFile(@Language("kotlin") code: String) = code
 
-  private val fileHeadingRegex = Regex("""^e: file:///tmp/Kotlin-Compilation.+ \[ExoQuery\]""", RegexOption.MULTILINE)
+  private val fileHeadingRegex = Regex("""^e: file:///(.+Temp|tmp)/Kotlin-Compilation.+ \[ExoQuery\]""", RegexOption.MULTILINE)
 
   fun TestScope.shouldBeGoldenSuccess(@Language("kotlin")  source: String, suffix: String = "") =
     shouldBeGolden(source, KotlinCompilation.ExitCode.OK, suffix)
