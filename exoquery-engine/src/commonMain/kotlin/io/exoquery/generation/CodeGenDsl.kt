@@ -108,13 +108,13 @@ sealed interface DatabaseDriver {
   @Ser data class Postgres(override val jdbcUrl: String = Postgres.DefaultUrl): DatabaseDriver {
     override val driverClass: String = "org.postgresql.Driver"
     companion object {
-      val DefaultUrl = "jdbc:postgresql://localhost:5432"
+      val DefaultUrl = "jdbc:postgresql://192.168.152.129:5432"
     }
   }
   @Ser data class MySQL(override val jdbcUrl: String = MySQL.DefaultUrl): DatabaseDriver {
     override val driverClass: String = "com.mysql.cj.jdbc.Driver"
     companion object {
-      val DefaultUrl = "jdbc:mysql://localhost:3306"
+      val DefaultUrl = "jdbc:mysql://192.168.152.129:3306"
     }
   }
   @Ser data class SQLite(override val jdbcUrl: String = SQLite.DefaultUrl): DatabaseDriver {
@@ -132,13 +132,13 @@ sealed interface DatabaseDriver {
   @Ser data class Oracle(override val jdbcUrl: String = Oracle.DefaultUrl): DatabaseDriver {
     override val driverClass: String = "oracle.jdbc.OracleDriver"
     companion object {
-      val DefaultUrl = "jdbc:oracle:thin:@localhost:1521:xe"
+      val DefaultUrl = "jdbc:oracle:thin:@192.168.152.129:1521:xe"
     }
   }
   @Ser data class SqlServer(override val jdbcUrl: String = SqlServer.DefaultUrl): DatabaseDriver {
     override val driverClass: String = "com.microsoft.sqlserver.jdbc.SQLServerDriver"
     companion object {
-      val DefaultUrl = "jdbc:sqlserver://localhost:1433;databaseName=master"
+      val DefaultUrl = "jdbc:sqlserver://192.168.152.129:1433;databaseName=master"
     }
   }
   @Ser data class Custom(

@@ -26,7 +26,7 @@ kotlin {
   }
 
   val linuxCI = HostManager.hostIsLinux && isCI
-  val mingCI = HostManager.hostIsMingw && isCI
+  val mingCI = HostManager.hostIsMingw
   val macCI = HostManager.hostIsMac && isCI
 
   println("--------- Host Family: ${HostManager.host.family.name}, isCI: $isCI ---------")

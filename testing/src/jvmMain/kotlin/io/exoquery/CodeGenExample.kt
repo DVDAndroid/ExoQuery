@@ -10,7 +10,7 @@ fun main() {
   //val cc = sql.generateAndReturn(
   //  Code.Entities(
   //    CodeVersion.Fixed("1.2"),
-  //    DatabaseDriver.Postgres("jdbc:postgresql://localhost:5432/postgres"),
+  //    DatabaseDriver.Postgres("jdbc:postgresql://192.168.152.129:5432/postgres"),
   //    packagePrefix = "io.exoquery",
   //    username = "postgres",
   //    password = "postgres",

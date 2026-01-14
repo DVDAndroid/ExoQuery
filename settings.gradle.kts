@@ -30,7 +30,7 @@ if (isLocal || isLinux) {
 
   println("------------------- Building JDBC/Android Libraries for ${buildLabel} Build -------------------")
   include("exoquery-runner-jdbc")
-  include("exoquery-runner-android")
+//  include("exoquery-runner-android")
 }
 
 include("exoquery-runner-native")

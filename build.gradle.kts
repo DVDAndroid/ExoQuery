@@ -30,7 +30,6 @@ tasks.register("publishLinux") {
     // then in order to publish the right Maven-central metadata (i.e. the .module file) that details
     // which build-variants exist
     ":${Release.Project.`exoquery-runner-core`}:publishAllPublicationsToOssRepository",
-    ":${Release.Project.`exoquery-runner-android`}:publishAllPublicationsToOssRepository",
     ":${Release.Project.`exoquery-runner-native`}:publishAllPublicationsToOssRepository",
     ":${Release.Project.`exoquery-runner-jdbc`}:publishAllPublicationsToOssRepository",
     ":${Release.Project.`exoquery-runner-r2dbc`}:publishAllPublicationsToOssRepository",
@@ -44,7 +43,6 @@ tasks.register("publishLinuxLocal") {
     gradle.includedBuild(Release.Project.`exoquery-plugin-gradle`).task(":publishToMavenLocal"),
     gradle.includedBuild(Release.Project.`exoquery-plugin-kotlin`).task(":publishToMavenLocal"),
     ":${Release.Project.`exoquery-runner-core`}:publishToMavenLocal",
-    ":${Release.Project.`exoquery-runner-android`}:publishToMavenLocal",
     ":${Release.Project.`exoquery-runner-native`}:publishToMavenLocal",
     ":${Release.Project.`exoquery-runner-jdbc`}:publishToMavenLocal",
     ":${Release.Project.`exoquery-runner-r2dbc`}:publishToMavenLocal",
@@ -109,7 +107,6 @@ object Release {
     val `exoquery-runner-core` = "exoquery-runner-core"
     val `exoquery-runner-jdbc` = "exoquery-runner-jdbc"
     val `exoquery-runner-native` = "exoquery-runner-native"
-    val `exoquery-runner-android` = "exoquery-runner-android"
     val `exoquery-runner-r2dbc` = "exoquery-runner-r2dbc"
   }
 

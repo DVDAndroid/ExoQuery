@@ -37,18 +37,18 @@ object TestDatabasesR2dbc {
   }
 
   val postgres: ConnectionFactory by lazy {
-    val ep = embeddedPostgres
-    val host = "localhost"
-    val port = ep.port
+    val host = "192.168.152.129"
+    val port = 5432
     val db = "postgres"
     val user = "postgres"
     ConnectionFactories.get(
       ConnectionFactoryOptions.builder()
-        .option(ConnectionFactoryOptions.DRIVER, "postgresql")
+        .option(ConnectionFactoryOptions.DRIVER, "postgres")
         .option(ConnectionFactoryOptions.HOST, host)
         .option(ConnectionFactoryOptions.PORT, port)
         .option(ConnectionFactoryOptions.DATABASE, db)
         .option(ConnectionFactoryOptions.USER, user)
+        .option(ConnectionFactoryOptions.PASSWORD, "postgres")
         .build()
     )
   }
@@ -57,7 +57,7 @@ object TestDatabasesR2dbc {
     ConnectionFactories.get(
       ConnectionFactoryOptions.builder()
         .option(ConnectionFactoryOptions.DRIVER, "mssql")
-        .option(ConnectionFactoryOptions.HOST, "localhost")
+        .option(ConnectionFactoryOptions.HOST, "192.168.152.129")
         .option(ConnectionFactoryOptions.PORT, 31433)
         .option(ConnectionFactoryOptions.DATABASE, "exoquery_test")
         .option(ConnectionFactoryOptions.USER, "sa")
@@ -70,7 +70,7 @@ object TestDatabasesR2dbc {
     ConnectionFactories.get(
       ConnectionFactoryOptions.builder()
         .option(ConnectionFactoryOptions.DRIVER, "mysql")
-        .option(ConnectionFactoryOptions.HOST, "localhost")
+        .option(ConnectionFactoryOptions.HOST, "192.168.152.129")
         .option(ConnectionFactoryOptions.PORT, 33306)
         .option(ConnectionFactoryOptions.DATABASE, "exoquery_test")
         .option(ConnectionFactoryOptions.USER, "root")
@@ -87,7 +87,7 @@ object TestDatabasesR2dbc {
     ConnectionFactories.get(
       ConnectionFactoryOptions.builder()
         .option(ConnectionFactoryOptions.DRIVER, "oracle")
-        .option(ConnectionFactoryOptions.HOST, "localhost")
+        .option(ConnectionFactoryOptions.HOST, "192.168.152.129")
         .option(ConnectionFactoryOptions.PORT, 31521)
         .option(ConnectionFactoryOptions.DATABASE, "xe")
         .option(ConnectionFactoryOptions.USER, "exoquery_test")
