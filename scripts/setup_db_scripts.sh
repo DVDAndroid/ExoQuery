@@ -83,9 +83,9 @@ function setup_sqlserver() {
 function setup_oracle() {
     while ! nc -z $1 1521; do
         echo "Waiting for Oracle"
-        sleep 2;
+        sleep 5;
     done;
-    sleep 2;
+    sleep 5;
 
     echo "Creating Oracle Database"
     java -cp '/sqlline/sqlline.jar:/sqlline/ojdbc.jar' 'sqlline.SqlLine' \

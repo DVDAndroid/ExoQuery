@@ -1,9 +1,8 @@
-version: '3.7'
-
 services:
   mysql:
     image: mysql/mysql-server:8.0.23 # use this because it supports ARM64 architecture for M1 Mac
     command: --default-authentication-plugin=mysql_native_password
+    stop_grace_period: 1s
     ports:
       - "33306:3306"
     environment:
@@ -26,10 +25,12 @@ services:
       - ./:/app:delegated
     command:
       - ./scripts/setup_local.sh
+    stop_grace_period: 1s
 
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-CU13-ubuntu-22.04 # use this because it supports ARM64 architecture for M1 Mac
     user: root
+    stop_grace_period: 1s
     ports:
       - "31433:1433"
     environment:
@@ -41,10 +42,28 @@ services:
       timeout: 30s
       retries: 3
 
+  postgres:
+    image: postgres:alpine
+    stop_grace_period: 1s
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./postgres-schema.sql:/db/postgres-schema.sql:ro
+      - ./postgres-schema.sql:/docker-entrypoint-initdb.d/00-schema.sql:ro
+    ports:
+      - "5432:5432"
+
   oracle:
     image: quillbuilduser/oracle-18-xe-micro-sq
+    stop_grace_period: 1s
     ports:
       - "31521:1521"
     # Opatch is an internal java-based daemon in the Oracle container that updates components, don't really need it here. Reduce it's memory settings.
     environment:
       - OPATCH_JRE_MEMORY_OPTIONS=-Xms128m -Xmx256m -XX:PermSize=16m -XX:MaxPermSize=32m -Xss1m
+      
+      
+
